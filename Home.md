@@ -1,11 +1,13 @@
 Inception
 
-# VM Configuration
-# Docker
-# Alpine Linux
-# Nginx
-# MariaDB
-# Wordpress
-# Redis
-# Adminer
-# Makefile
+# [[Docker]]
+# Tools
+## [[Alpine Linux]]
+## [[Nginx]]
+## [[MariaDB]]
+## [[Wordpress]]
+## [[Redis]]
+## [[Adminer]]
+# Misc
+## [[VM Configuration]]
+## [[Makefile]]
