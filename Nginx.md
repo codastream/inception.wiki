@@ -7,6 +7,9 @@
     - the log files
     - SSL certificates
     - specific rules
+- TLS protocol
+    - https://en.wikipedia.org/wiki/OCSP_stapling
+- FastCGI 
 
 # Nginx configuration
 
@@ -36,7 +39,8 @@
 
 ```
 # redirect when not connected with https
-set $domain "fpetit.42.fr"
+set $certificate "/etc/nginx/ssl/inception.crt"
+set $certificate_key "/etc/nginx/ssl/inception.key"
 
 user                                www;
 error_log                           /var/log/nginx/error.log warn;
@@ -46,13 +50,13 @@ http {
     default_type                    application/octet-stream;
     sendfile                        on;
     access_log                      /var/log/nginx/access.log;
-    keepalive_timeout               3000;
+    keepalive_timeout               65;
     
     # redirection without TLS
     server {
         listen                      80;
         listen                      [::]:80;
-        server_name                 $domain www.$domain;
+        server_name                 localhost;
         return                      301 https://$host$request_uri;
     }
 
@@ -60,14 +64,36 @@ http {
     server {
         listen                      443 ssl;
         listen                      [::]:443 ssl;
-        server_name                 $domain www.$domain;
-        root                        /var/www/html;
+        server_name                 localhost;
+        http2                       on;
+        ssl_certificate             $certificate;
+        ssl_certificate_key         $certificate_key;
+        ssl_protocols               TLSv1.2 TLSv1.3;
+        ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384:DHE-RSA-CHACHA20-POLY1305;
+        ssl_prefer_server_ciphers   on;
+        ssl_ecdh_curve              X25519:prime256v1:secp384r1;
+        add_header Strict-Transport-Security "max-age=63072000" always;
+        root                        /var/www/wordpress;
         client_max_body_size        32m;        
         index                       index.html index.htm index.php;
         error_page                  500 502 503 504 /50x.html;
+        location / {
+            try_files $uri $uri/    /index.php?$args;
+        }
+        location ~ \.php$ {
+            include                 fastcgi_params;
+            fastcgi_pass            wordpress:9000;
+            fastcgi_param           SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            fastcgi_index           index.php;
+
+            include                 snippets/fastcgi-php.conf;
+        }
         location = /50x.html {
             root                    /var/lib/nginx/html;
         }
+
+    
+        
     }
 }
 ```
@@ -95,13 +121,14 @@ netstat -tulpn | grep :443
 ### self-signed
 
 - option `x509` creates a self-signed certificate, not verified by a Certification Authority
+- option `-nodes` creates a key without password
 
 ```bash
 if [ ! -f /etc/nginx/certs/mycert.crt ]; then
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
     -keyout /etc/nginx/certs/mycert.key \
     -out /etc/nginx/certs/mycert.crt \
-    -subj "/CN=FR/ST=NA/L=Angouleme/O=42/OU=42Angouleme/CN=localhost"
+    -subj "/CN=FR/ST=NA/L=Angouleme/O=42/OU=42Angouleme/CN=xxx.42.fr/UID=xxx"
 fi
 
 # execute final CMD
@@ -124,7 +151,7 @@ FROM alpine:3.17
 # create user and group www
 # create directory for html files
 # creates directory /run/nginx for PID files and UNIX sockets used by fastCGI
-RUN apk add --no-cache nginx openssl curl vim sudo
+RUN apk add --no-cache nginx openssl curl vim sudo -y
     && adduser -D -g 'www' www
     && mkdir -p /www /run/nginx
     && chown -R www:www /var/lib/nginx /www /run/nginx
@@ -153,5 +180,8 @@ https://wiki.alpinelinux.org/wiki/Nginx
 https://nginx.org/en/docs/beginners_guide.html
 https://nginx.org/en/docs/varindex.html
 https://www.ubuntumint.com/install-nginx-alpine-linux/
+https://ssl-config.mozilla.org/#server=nginx&version=1.27.3&config=intermediate&openssl=3.4.0&guideline=5.7
 https://rdr-it.com/nginx-configurer-le-cache-fastcgi-avec-wordpress/
+https://korben.info/securiser-facilement-gratuitement-site-https.html 
+
 LLMs
