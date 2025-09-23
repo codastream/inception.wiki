@@ -55,3 +55,8 @@ https://docs.docker.com/build/building/variables/
 # Docker compose
 
 ## Monitoring
+
+```bash
+# check MEM usage
+docker stats --no-stream <container>
+```
