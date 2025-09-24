@@ -30,6 +30,8 @@ sudo apt-get update
 
 5. download Docker packages
 
+` sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y`
+
 [Docker Install doc](https://docs.docker.com/engine/install/debian/)
 
 ## Docker volumes
