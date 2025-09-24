@@ -5,6 +5,12 @@
 ```bash
 ```
 
+## SQL syntax
+
+- `var` for identifiers (db name, ...)
+- 'var' for string literals (password,...)
+
+
 ## initializing
 
 ```bash
@@ -17,6 +23,9 @@ rc-update add mariadb default
 mariadb-secure-installation
 
 ```
+## mysql CLI
+
+`mysql -e` : execute SQL commands in the command line
 
 ## configuration
 
@@ -42,7 +51,9 @@ RUN apk add --no-cache\
     vim sudo
 
 # -S option for system groups and users
-RUN addgroup -S mysql && adduser -S mysql -G mysql
+RUN addgroup -S mysql && adduser -S mysql -G mysql \
+  && mkdir -p /var/lib/mysql /run/mysqld \
+  && chown -R mysql:mysql /var/lib/mysql /run/mysql
 
 COPY conf/50-server.cnf /etc/mysql/mariqdb.conf.d/50-server.cnf
 
@@ -53,10 +64,47 @@ EXPOSE 3306
 
 ENTRYPOINT ["/setup.sh"]
 
-CMD ["mysqld" "--user=mysql" "--console;"]
+CMD ["mysqld_safe"]
 ```
 
+### setup
 
+```bash
+#!/bin/bash
+
+# -e stop if a command fail
+# -u unset variables as errors
+# -o pipefail error if an intermediate command fails in a pipe
+set -euo pipefail
+
+# start in background
+mysqld_safe --skip-networking & pid="$!"
+
+# wait
+until mysqladmin ping >/dev/null 2>&1; do
+    echo "Waiting for MariaDB to start..."
+    sleep 2
+done
+
+# create DB
+mysql -uroot <<-EOSQL
+  CREATE DATABASE IF NOT EXISTS \`${SQL_DATABASE}\` CHARACTER SET utf8 COLLATE utf8_general_ci;
+
+  CREATE USER IF NOT EXISTS \`${SQL_USER}\`@'localhost' IDENTIFIED BY '${SQL_PASSWORD}';
+
+  GRANT ALL PRIVILEGES ON \`${SQL_DATABASE}\`.* TO \`${SQL_USER}\`@'%' IDENTIFIED BY '${SQL_PASSWORD}';
+
+  ALTER USER 'root'@'localhost' IDENTIFIED BY '${SQL_ROOT_PASSWORD}';
+
+  FLUSH PRIVILEGES;
+EOSQL
+
+# refresh
+mysqladmin -uroot -p'${SQL_ROOT_PASSWORD}' shutdown
+
+exec "$@"
+
+```
 
 ## usage
 
@@ -67,3 +115,4 @@ show databases;
 # Sources
 
 https://www.ubuntumint.com/install-mariadb-alpine-linux/
+https://wiki.alpinelinux.org/wiki/MySQL
