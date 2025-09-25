@@ -36,6 +36,10 @@ services:
     secrets:
      - <secret-name>
     env_file: .env
+    depends_on:
+      name:
+        condition: service_healthy
+        restart: true
     # restart after crash
     restart: always
     healthcheck:
@@ -63,9 +67,27 @@ networks:
  name: {}
 
 ```
+# lifecycle hooks
+- `post_start`
+- `pre_stop`
 
-### fragments
-### extensions
+# use environment variables
+- `environment` attribute to set in container environment
+Equivalent to `docker compose run -e DEBUG=1`
+! if not set, no warning is issued if the variable is not set in shell env either
+
+- `env_file` attribute
+
+# secrets
+
+# networking
+
+- a defaut container `myapp_default` is created
+- `links` defines aliases
+- `networks` defines custom networks
+
+# fragments
+# extensions
 
 # CLI
 
@@ -94,9 +116,29 @@ action can be:
 
 ## multiple compose files
 
+- merging : specifying multiple compose files with `-f`
+
+- `extends` a compose file
+
+```yaml
+    extends:
+      file: common-services.yml
+      service: webapp
+```
+- include : top-level element
+```yaml
+include:
+  - my-compose-include.yaml
+````
+
 # Sources
 
 https://docs.docker.com/compose/intro/compose-application-model/
 https://docs.docker.com/compose/gettingstarted/
 https://docs.docker.com/reference/cli/docker/compose/
 https://docs.docker.com/compose/how-tos/file-watch/
+https://docs.docker.com/compose/how-tos/startup-order/
+https://docs.docker.com/compose/how-tos/lifecycle/
+https://docs.docker.com/compose/how-tos/environment-variables/
+https://docs.docker.com/compose/how-tos/use-secrets/
+https://docs.docker.com/compose/how-tos/networking/
