@@ -69,8 +69,7 @@ networks:
 ```
 
 Inception:
-```
-```yml
+```yaml
 # if compose v1
 version: "3"
 
