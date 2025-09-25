@@ -70,76 +70,98 @@ networks:
 
 Inception:
 ```yaml
-# if compose v1
-version: "3"
+version: "3.8"
 
-    services:
-    nginx:
-        container_name: nginx
+services:
+    mariadb:
+        container_name: mariadb
         build:
-        context: requirements/nginx
+        context: requirements/mariadb
         dockerfile: Dockerfile
-        env_file: .env
+        env_file: mariadb/.env
         volumes:
-        - wordpress:/var/www/wordpress
+        - mariadb:/var/lib/mysql
         networks:
         - inception
-        depends_on:
-        - wordpress
-        ports:
-        - "443:443"
         expose:
-        - "443"
-        # restart after crash
-        restart: on-failure
+        - "3306"
+        restart: unless-stopped
         healthcheck:
-            test: ["CMD", "curl", "-fk", "https://localhost/"]
+            test: ["CMD", "mysql", "-h", "localhost", "-u", "$$SQL_USER", "-p$$SQL_USER_PASSWORD", "-e", "SELECT 1"]
             interval: 30s
             timeout: 5s
             retries: 3
             start_period: 10s
-    mariadb:
-        container_name: mariadb
-        build:
-        context: requirements/nginx
-        dockerfile: Dockerfile
-        env_file: .env
-        volumes:
-        - mariadb:/var/lib/mysql
-        expose:
-        - "3306"
-        restart: unless-stopped
     wordpress:
         container_name: wordpress
         build:
         context: requirements/wordpress
         dockerfile: Dockerfile
-        env_file: .env
+        env_file: requirementwordpress/.env
         volumes:
         - wordpress:/var/www/wordpress
         networks:
         - inception
         depends_on:
         - mariadb
-        restart: on-failure
+          condition: service_healthy
+        restart: unless-stopped
         expose:
         - "9000"
-    volumes:
-        wordpress:
-           driver: local
-           driver_opts:
+     nginx:
+        container_name: nginx
+        build:
+        context: requirements/nginx
+        dockerfile: Dockerfile
+        env_file: nginx/.env
+        volumes:
+        - wordpress:/var/www/wordpress
+        networks:
+        - inception
+        depends_on:
+        - wordpress
+          condition: service_healthy
+        ports:
+        - "443:443"
+        expose:
+        - "443"
+        # restart after crash
+        restart: unless-stopped
+        healthcheck:
+            test: ["CMD", "curl", "-fk", "https://localhost/"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 10s
+volumes:
+    wordpress:
+       driver: local
+       driver_opts:
                type: 'none'
                o: 'bind'
                device: '/users/fpetit/data/wordpress'
-        mariadb:
-           driver: local
-           driver_opts:
+    mariadb:
+       driver: local
+       driver_opts:
                type: 'none'
                o: 'bind'
                device: '/users/fpetit/data/mariadb'
-    networks:
-        inception:
+networks:
+    inception:
         driver: bridge
+secrets:
+    wp_admin_password:
+        file: ./secrets/wp_admin_password.txt
+    wp_user_password:
+        file: ./secrets/wp_user_password.txt
+    db_password:
+        file: ./secrets/db_password.txt
+deploy:
+    resources:
+        limits:
+            cpus: '2'
+            memory: 512M
+
 ```
 
 # lifecycle hooks
