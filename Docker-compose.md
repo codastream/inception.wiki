@@ -35,6 +35,15 @@ services:
     configs:
     secrets:
      - <secret-name>
+    env_file: .env
+    # restart after crash
+    restart: always
+    healthcheck:
+       test: ["CMD", "curl", "-fk", "https://localhost/"]
+       interval: 30s
+       timeout: 5s
+       retries: 3
+       start_period: 10s
 
 volumes:
   name:
