@@ -41,7 +41,7 @@ sudo apt-get update
 docker run -d --name container -v <machine directory>:<docker volume> <image>
 ```
 
-# Docker files
+# [[Docker files]]
 
 ⚠️ Docker creates a layer with each RUN instruction -> strive to minimize RUN
 
@@ -50,11 +50,13 @@ everything runs as root inside Docker builds
 ## Source
 https://docs.docker.com/build/building/variables/
 
-# Docker CLI
+# [[Docker CLI]]
 
 # Containerd
 
-# Docker compose
+# [[Secrets]]
+
+# [[Docker compose]]
 
 ```yml
 version: "1"
