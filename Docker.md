@@ -58,32 +58,6 @@ https://docs.docker.com/build/building/variables/
 
 # [[Docker compose]]
 
-```yml
-version: "1"
-
-    services:
-    nginx:
-        build: requirements/
-        env_file: .env
-        container_name: nginx
-        ports:
-        - "443:443"
-        # restart after crash
-        restart: always
-        healthcheck:
-            test: ["CMD", "curl", "-fk", "https://localhost/"]
-            interval: 30s
-            timeout: 5s
-            retries: 3
-            start_period: 10s
-    mariadb:
-        container_name: mariadb
-        restart: always
-    wordpress:
-        conainer_name: wordpress
-        restart: always
-```
-
 ## Monitoring
 
 ```bash
