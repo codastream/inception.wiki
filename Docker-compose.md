@@ -67,6 +67,82 @@ networks:
  name: {}
 
 ```
+
+Inception:
+```
+```yml
+# if compose v1
+version: "3"
+
+    services:
+    nginx:
+        container_name: nginx
+        build:
+        context: requirements/nginx
+        dockerfile: Dockerfile
+        env_file: .env
+        volumes:
+        - wordpress:/var/www/wordpress
+        networks:
+        - inception
+        depends_on:
+        - wordpress
+        ports:
+        - "443:443"
+        expose:
+        - "443"
+        # restart after crash
+        restart: on-failure
+        healthcheck:
+            test: ["CMD", "curl", "-fk", "https://localhost/"]
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 10s
+    mariadb:
+        container_name: mariadb
+        build:
+        context: requirements/nginx
+        dockerfile: Dockerfile
+        env_file: .env
+        volumes:
+        - mariadb:/var/lib/mysql
+        expose:
+        - "3306"
+        restart: unless-stopped
+    wordpress:
+        container_name: wordpress
+        build:
+        context: requirements/wordpress
+        dockerfile: Dockerfile
+        env_file: .env
+        volumes:
+        - wordpress:/var/www/wordpress
+        networks:
+        - inception
+        depends_on:
+        - mariadb
+        restart: on-failure
+        expose:
+        - "9000"
+    volumes:
+        wordpress:
+           driver: local
+           driver_opts:
+               type: 'none'
+               o: 'bind'
+               device: '/users/fpetit/data/wordpress'
+        mariadb:
+           driver: local
+           driver_opts:
+               type: 'none'
+               o: 'bind'
+               device: '/users/fpetit/data/mariadb'
+    networks:
+        inception:
+        driver: bridge
+```
+
 # lifecycle hooks
 - `post_start`
 - `pre_stop`
