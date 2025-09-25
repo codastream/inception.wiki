@@ -1,3 +1,15 @@
+# Intro
+
+## Benefits
+- one file to define
+- configuration cache
+- portability
+- single host deployment
+
+## Usage
+- development environment
+- testing enironment
+
 # Concepts
 - *service* : what is being run on a same container image
 - *network* : IP route between containers
@@ -9,6 +21,7 @@
 # Compose file
 
 - `compose.yaml`
+- NB : different file formats to be specified in CLI v1
 
 ```yaml
 services:
@@ -47,10 +60,28 @@ networks:
 
 # CLI
 
+- v2 as of 2025
+
 - `docker compose up`
 - `docker compose down`
 - `docker compose logs`
 - `docker compose ps` lists all services with their status
+
+# monitoring
+
+```yaml
+develop:
+ - action:
+   path: .
+   target: <path>
+```
+
+action can be:
+- `sync` : any changes to host files are matched with in service container => good for frameworks with hot reload
+- `rebuild` : builds and replaces the container => good for compiled languages
+- `sync+restart`
+
+
 
 ## multiple compose files
 
@@ -59,3 +90,4 @@ networks:
 https://docs.docker.com/compose/intro/compose-application-model/
 https://docs.docker.com/compose/gettingstarted/
 https://docs.docker.com/reference/cli/docker/compose/
+https://docs.docker.com/compose/how-tos/file-watch/
