@@ -1,7 +1,7 @@
 Inception
 
 # Environment setup
-## [[VirtualBox]]
+## [[VM Configuration]]
 ## [[Docker]]
 ## [[Makefile]]
 
