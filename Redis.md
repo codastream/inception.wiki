@@ -47,3 +47,8 @@ CMD [""]
 https://redis.io/docs/latest/
 https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt/
 https://redis.io/docs/latest/commands/
+
+https://www.youtube.com/watch?v=G1rOthIU-uo
+https://www.youtube.com/watch?v=XCsS_NVAa1g
+https://www.manning.com/books/redis-in-action
+https://medium.com/@deepakkumar21158/how-redis-works-and-what-makes-it-so-fast-5f749770fe68
