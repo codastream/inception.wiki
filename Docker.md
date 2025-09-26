@@ -64,3 +64,15 @@ https://docs.docker.com/build/building/variables/
 # check MEM usage
 docker stats --no-stream <container>
 ```
+
+# Sources
+
+http://nane.kratzke.pages.mylab.th-luebeck.de/about/blog/2014/08/24/valuable-docker-links/
+- https://medium.com/@BeNitinAgarwal/understanding-the-docker-internals-7ccb052ce9fe#.atopwz2fj
+- https://blog.jez.io/2015/07/12/docker-tips-and-cheatsheet/
+- https://blog.arungupta.me/docker-toolbox
+- https://www.digitalocean.com/community/tutorial-series/the-docker-ecosystem
+- https://merrigrove.blogspot.com/2015/10/visualizing-docker-containers-and-images.html
+- https://jvns.ca/blog/2016/12/22/container-networking/
+- https://logz.io/learn/docker-monitoring-elk-stack/
+- https://blog.container-solutions.com/docker-security-cheat-sheet
