@@ -1,14 +1,17 @@
 Inception
 
-# [[Docker]]
-# Tools
+# Environment setup
+## [[VirtualBox]]
+## [[Docker]]
+## [[Makefile]]
+
+# Services
 ## [[Alpine Linux]]
 ## [[Nginx]]
 ## [[MariaDB]]
 ## [[Wordpress]]
 ## [[Redis]]
 ## [[Adminer]]
-# Misc
-## [[VM Configuration]]
-## [[Makefile]]
+## [[Portainer]]
+
 # [[Sources]]
