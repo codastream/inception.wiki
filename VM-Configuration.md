@@ -26,5 +26,7 @@ nano /etc/sudoers
 # <user> ALL=(ALL) ALL
 ```
 - install git and setup ssh key
-
+`sudo apt-get install git-all`
+- install make
+`sudo apt-get install build-essential`
 - install a text editor (vim, ..)
