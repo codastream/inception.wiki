@@ -21,8 +21,10 @@ Debian
 
 - add user to sudoers
 ```bash
-su -
-adduser <user> sudo
+su root
+nano /etc/sudoers
+# <user> ALL=(ALL) ALL
 ```
+- install git and setup ssh key
 
 - install a text editor (vim, ..)
