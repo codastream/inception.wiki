@@ -4,7 +4,7 @@ Inception
 ## [[VM Configuration]]
 ## [[Docker]]
 ## [[Makefile]]
-## [[Secrets]]
+## [[Secret and Environment variables]]
 
 # Services
 ## [[Alpine Linux]]
