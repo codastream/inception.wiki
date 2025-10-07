@@ -13,6 +13,7 @@ Inception
 ## [[Wordpress]]
 ## [[Redis]]
 ## [[FTP Server]]
+## [[Static site]]
 ## [[Adminer]]
 ## [[Portainer]]
 ## [[Certbot]]
