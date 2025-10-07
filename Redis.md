@@ -16,6 +16,15 @@ Redis can be used for :
 - leaderboards
 - task queue
 
+Which objects will be cached for Wordpress ?
+- query results
+
+Can be used alongside Nginx microcaching
+It can be completed with a page cache
+
+Which objects should we not cache ?
+- sessions
+
 # Commands
 
 - `SET` key value
@@ -23,6 +32,9 @@ Redis can be used for :
 - `DEL` key
 - `INCR` key
 - `LPUSH`list elem : adds an element at the start of a list
+- `INFO`
+- `MONITOR`
+- `MEMORY STATS`
 
 # Dockerfile
 
@@ -42,6 +54,51 @@ CMD [""]
 
 ```
 
+## Configuration
+### Redis server
+
+> [!NOTE]
+> protect rebuilds with spaced TTL and locks to avoid Thundering Herd : when a cache content expires and many simultaneous request rebuild it
+
+Metrics
+- TTFB : time to first build
+- First contentful paint
+- server response time
+- Keyspace hits/misses ?
+- evicted keys
+- expired keys : if too many, TTL is too short
+- used_memory
+- mem_fragmentation_ratio
+- connected_clients
+- blocked_clients
+
+Help identify bottlenecks
+
+in `/etc/redis/redis.conf`
+```
+// redis.conf 
+maxmemory 256mb
+maxmemory-policy allkeys-lru
+requirepass Mot de passe secret123
+```
+
+in `/var/www/wordpress/wp-config.php`
+
+eviction policy
+```php
+// wp-config.php
+// 1 day
+define('WP_REDIS_MAXTTL', '86400') ;
+```
+
+sockets conf
+```php
+// wp-config.php
+define('WP_REDIS_SCHEME', 'unix') ;
+define('WP_REDIS_PATH', '/tmp/redis.sock') ;
+```
+### Wordpress
+
 # Source
 
 https://redis.io/docs/latest/
@@ -52,3 +109,5 @@ https://www.youtube.com/watch?v=G1rOthIU-uo
 https://www.youtube.com/watch?v=XCsS_NVAa1g
 https://www.manning.com/books/redis-in-action
 https://medium.com/@deepakkumar21158/how-redis-works-and-what-makes-it-so-fast-5f749770fe68
+https://webhosting.de/fr/configuration-de-la-mise-en-cache-wordpress-redis-accelerer-les-performances-9324/
+
