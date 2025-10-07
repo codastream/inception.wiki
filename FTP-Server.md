@@ -32,18 +32,53 @@ more flexible but complex to configure
 ```Docker
 FROM alpine:stable
 
-RUN apk add vsftpd
+RUN apk update && apk add --no-cache vsftpd \
+  && mkdir -p /home/vsftpd \
+  && mkdir -p /var/log/vsftpd \
+  && mkdir -p /etc/vsftpd \
+  && chown -R ftp:ftp /home/vstftpd
 
 #  sudo openssl req -new -x509 -days 365 -nodes -out /etc/ssl/private/vsftpd.cert.pem -keyout /etc/ssl/private/vsftpd.key.pem 
 
-COPY conf/vastpd.conf. /etc/vsftpd.conf.
+COPY conf/vastpd.conf /etc/vsftpd.conf
+COPY tools/setup.sh /usr/sbin/
+RUN chmod +x /usr/sbin/setup.sh
 
-CMD
+ENTRYPOINT [ "/usr/sbin/setup.sh" ]
+
+CMD [ "/usr/sbin/vsftpd", "/etc/vsftpd/vsftpd.conf" ]
 ```
+
+# Setup
+
+```bash
+#!/bin/sh
+
+FTP_USR=$FTP_USR
+FTP_PASSWORD=$(cat /run/secrets/ftp_password)
+
+# configure user - choose UID matching host user
+# /bin/false prevents shell login
+adduser -u 1000 -D -G $FTP_USER -h /home/vsftpd/$FTP_USER -s /bin/false $FTP_USER
+echo "$FTP_USER:$FTP_PASS" | /usr/sbin/chpasswd
+chown -R $FTP_USER:$FTP_USER /home/vsftpd/$FTP_USER
+
+# configure access to wp
+chown -R $FTP_USER:$FTP_USER /var/www/wordpress
+chmod -R 775 /var/www/wordpress
+chmod -R 775 /var/www/wordpress/wp-content
+chmod 775 /var/www/wordpress/wp-content/uploads
+
+exec "$@"
+
+```
+
 
 # Configuration
 env variables
+- FTP_USR
 - FTP_PORT_RANGE
+secrets
 - FTP_PASSWORD
 
 Default vsftps config is very restrictive
@@ -100,8 +135,6 @@ wpadmin
 relaunch server after modifs `sudo service vsftpd reload`
 
 ## SSL
-
-
 
 # Testing
 - check connected users `ps -aef | grep vsftpd`
