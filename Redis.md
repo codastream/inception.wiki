@@ -82,7 +82,9 @@ maxmemory-policy allkeys-lru
 requirepass Mot de passe secret123
 ```
 
-in `/var/www/wordpress/wp-config.php`
+### Wordpress
+
+in `/var/www/wordpress/wp-config.php` or using CLI
 
 eviction policy
 ```php
@@ -97,7 +99,17 @@ sockets conf
 define('WP_REDIS_SCHEME', 'unix') ;
 define('WP_REDIS_PATH', '/tmp/redis.sock') ;
 ```
-### Wordpress
+
+```php
+// wp-config.php
+define('WP_REDIS_PASSWORD', 'strong') ;
+```
+
+
+# Checking installation
+
+- in WP container `wp redis status --allow-root`
+- in Redis container : tail logs or run `redis-cli ping`
 
 # Source
 
