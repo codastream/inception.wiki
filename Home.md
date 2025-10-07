@@ -12,6 +12,7 @@ Inception
 ## [[MariaDB]]
 ## [[Wordpress]]
 ## [[Redis]]
+## [[FTP Server]]
 ## [[Adminer]]
 ## [[Portainer]]
 ## [[Certbot]]
