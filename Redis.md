@@ -60,20 +60,6 @@ CMD [""]
 > [!NOTE]
 > protect rebuilds with spaced TTL and locks to avoid Thundering Herd : when a cache content expires and many simultaneous request rebuild it
 
-Metrics
-- TTFB : time to first build
-- First contentful paint
-- server response time
-- Keyspace hits/misses ?
-- evicted keys
-- expired keys : if too many, TTL is too short
-- used_memory
-- mem_fragmentation_ratio
-- connected_clients
-- blocked_clients
-
-Help identify bottlenecks
-
 in `/etc/redis/redis.conf`
 ```
 // redis.conf 
@@ -105,10 +91,24 @@ define('WP_REDIS_PATH', '/tmp/redis.sock') ;
 define('WP_REDIS_PASSWORD', 'strong') ;
 ```
 
-
 # Checking installation
 
 - in Redis container : tail logs or run `redis-cli ping`
+
+# Observability and performance
+
+Metrics
+- hit ratio : keyspace hits/misses
+- latency
+- used_memory
+- evicted keys
+- expired keys : if too many, TTL is too short
+- TTFB : time to first build
+- First contentful paint
+- server response time
+- mem_fragmentation_ratio
+- connected_clients
+- blocked_clients
 
 # Source
 
