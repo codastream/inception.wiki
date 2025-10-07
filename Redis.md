@@ -108,7 +108,6 @@ define('WP_REDIS_PASSWORD', 'strong') ;
 
 # Checking installation
 
-- in WP container `wp redis status --allow-root`
 - in Redis container : tail logs or run `redis-cli ping`
 
 # Source
