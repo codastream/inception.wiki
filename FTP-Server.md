@@ -148,3 +148,4 @@ ftp CLI
 # Sources
 Gemini
 https://doc.ubuntu-fr.org/vsftpd
+https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-debian-10
