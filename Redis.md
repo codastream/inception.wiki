@@ -1,4 +1,4 @@
-# Presentation
+# Brief
 
 REmote DIctionary Server is an open-source, in-memory database storing data as key-value pairs. It is quick, simple and polyvalent
 
@@ -8,6 +8,8 @@ REmote DIctionary Server is an open-source, in-memory database storing data as k
 - replication 
 - high avaibility through Redis Sentinel
 - atomicity
+
+## Usages
 
 Redis can be used for : 
 - caching
@@ -36,37 +38,11 @@ Which objects should we not cache ?
 - `MONITOR`
 - `MEMORY STATS`
 
-# Dockerfile
-
-```Docker
-FROM debian:
-
-RUN apt-get install lsb-release \
-  curl \
-  gpg \
-  && curl -fsSL https://packages.redis.io/gpg | sudo gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg \
-  && chmod 644 /usr/share/keyrings/redis-archive-keyring.gpg \
-  && echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/redis.list \
-  && apt-get update \
-  && apt-get install redis=6.7.4.3-1r11~jammy1
-
-CMD [""]
-
-```
-
 ## Configuration
 ### Redis server
 
 > [!NOTE]
 > protect rebuilds with spaced TTL and locks to avoid Thundering Herd : when a cache content expires and many simultaneous request rebuild it
-
-in `/etc/redis/redis.conf`
-```
-// redis.conf 
-maxmemory 256mb
-maxmemory-policy allkeys-lru
-requirepass Mot de passe secret123
-```
 
 ### Wordpress
 
@@ -91,9 +67,11 @@ define('WP_REDIS_PATH', '/tmp/redis.sock') ;
 define('WP_REDIS_PASSWORD', 'strong') ;
 ```
 
-# Checking installation
+# Testing
 
-- in Redis container : tail logs or run `redis-cli ping`
+- inspect
+- logs
+- in container `redis-cli ping`
 
 # Observability and performance
 
