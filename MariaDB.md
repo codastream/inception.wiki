@@ -1,115 +1,70 @@
-# Features
+# Brief
 
-# Installing on Alpine
+- open source (GNU GPL)
+- MySQL compatible
+- supports multiple storage engines : InnoDB (Default), MyISAM, ARIA
 
-```bash
-```
-
-## SQL syntax
+# SQL
 
 - `var` for identifiers (db name, ...)
 - 'var' for string literals (password,...)
 
+## Commands
 
-## initializing
+### database operations
+- `CREATE DATABASE name;`
+- `USE name;`
+### table operations
+- `CREATE TABLE name (column1 datatype, ...);`
+- `DROP TABLE name;`
+- `ALTER TABLE name ADD column datatype;`
+- `ALTER TABLE name DROP column;`
+### data manipulation
+- `INSERT INTO table (column1, ...) VALUES (value1, ...);`
+- `UPDATE table SET column = value WHERE condition;`
+- `DELETE FROM table WHERE condition;`
+### data query
+- `SELECT column FROM table WHERE condition;`
+- GROUP BY
+- ORDER BY
+### joins
+- `... INNER JOIN table2 on table1.column = table2.column;`
+- LEFT JOIN
+### aggregation
+- COUNT
+- AVG
+- SUM
+- MIN
+- MAX
+### indexing
+- `CREATE INDEX name ON table (column);`
+### views
+- `CREATE VIEW name AS SELECT columns FROM table WHERE condition;`
+### transaction
+- `BEGIN;`
+- `COMMIT;`
+- `ROLLBACK;`
 
-```bash
-/etc/init.d/mariadb setup
-# start
-rc-service mariadb start
-# start service on boot time
-rc-update add mariadb default
+cf
+- https://www.datacamp.com/cheat-sheet/sql-basics-cheat-sheet
 
-mariadb-secure-installation
-
-```
 ## mysql CLI
 
 `mysql -e` : execute SQL commands in the command line
 
-## configuration
+# Testing
 
-```conf
-[mysqld]
-datadir =/var/lib/mysql
-socket = /run/mysqld/mysqld.sock
-bind_address = *
-port = 3306
-user = mysql
-```
-## Dockerfile
+- status `docker ps`
+- infos `docker inspect mariadb` : IP address, ...
+- logs `docker logs mariadb`
+- active processes `docker top mariadb`
+- resources `docker stats mariadb`
+- test connectivity from other containers `mysql -h 127.0.0.1 -u root -p`
 
-```Docker
-FROM alpine:3.21
-
-# install server client
-# shadow for user management ontop of Alpine busybox adduser / addgroup
-# vim and sudo for debug
-RUN apk add --no-cache\
-    mariadb \
-    mariadb-client \
-    vim sudo
-
-# -S option for system groups and users
-RUN addgroup -S mysql && adduser -S mysql -G mysql \
-  && mkdir -p /var/lib/mysql /run/mysqld \
-  && chown -R mysql:mysql /var/lib/mysql /run/mysql
-
-COPY conf/50-server.cnf /etc/mysql/mariqdb.conf.d/50-server.cnf
-
-# indicates where to persist data on container
-VOLUME /var/lib/mysql
-
-EXPOSE 3306
-
-ENTRYPOINT ["/setup.sh"]
-
-CMD ["mysqld_safe"]
-```
-
-### setup
+## Inside container
 
 ```bash
-#!/bin/bash
-
-# -e stop if a command fail
-# -u unset variables as errors
-# -o pipefail error if an intermediate command fails in a pipe
-set -euo pipefail
-
-# start in background
-mysqld_safe --skip-networking & pid="$!"
-
-# wait
-until mysqladmin ping >/dev/null 2>&1; do
-    echo "Waiting for MariaDB to start..."
-    sleep 2
-done
-
-# create DB
-mysql -uroot <<-EOSQL
-  CREATE DATABASE IF NOT EXISTS \`${SQL_DATABASE}\` CHARACTER SET utf8 COLLATE utf8_general_ci;
-
-  CREATE USER IF NOT EXISTS \`${SQL_USER}\`@'localhost' IDENTIFIED BY '${SQL_PASSWORD}';
-
-  GRANT ALL PRIVILEGES ON \`${SQL_DATABASE}\`.* TO \`${SQL_USER}\`@'%' IDENTIFIED BY '${SQL_PASSWORD}';
-
-  ALTER USER 'root'@'localhost' IDENTIFIED BY '${SQL_ROOT_PASSWORD}';
-
-  FLUSH PRIVILEGES;
-EOSQL
-
-# refresh
-mysqladmin -uroot -p'${SQL_ROOT_PASSWORD}' shutdown
-
-exec "$@"
-
-```
-
-## usage
-
-```sql
-show databases;
+docker exec -it mariadb mysql -u root -p
 ```
 
 # Sources
