@@ -72,6 +72,9 @@ Equivalent to `docker compose run -e DEBUG=1`
 
 - `env_file` attribute
 
+cf
+- https://docs.docker.com/compose/how-tos/environment-variables/
+
 ## Secrets
 
 - secrets can be provided to services with `secret` attribute
@@ -89,6 +92,9 @@ cf
 - a defaut container `myapp_default` is created
 - `links` defines aliases
 - `networks` defines custom networks
+
+cf
+- https://docs.docker.com/compose/how-tos/lifecycle/
 
 ## fragments
 ## extensions
@@ -140,12 +146,9 @@ include:
 
 # Sources
 
-https://docs.docker.com/compose/intro/compose-application-model/
-https://docs.docker.com/compose/gettingstarted/
-https://docs.docker.com/reference/cli/docker/compose/
-https://docs.docker.com/compose/how-tos/file-watch/
-https://docs.docker.com/compose/how-tos/startup-order/
-https://docs.docker.com/compose/how-tos/lifecycle/
-https://docs.docker.com/compose/how-tos/environment-variables/
-https://docs.docker.com/compose/how-tos/use-secrets/
-https://docs.docker.com/compose/how-tos/networking/
+- https://docs.docker.com/compose/intro/compose-application-model/
+- https://docs.docker.com/compose/gettingstarted/
+- https://docs.docker.com/reference/cli/docker/compose/
+- https://docs.docker.com/compose/how-tos/file-watch/
+- https://docs.docker.com/compose/how-tos/startup-order/
+- https://docs.docker.com/compose/how-tos/networking/
