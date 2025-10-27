@@ -16,6 +16,5 @@ Inception
 ## [[Static site]]
 ## [[Adminer]]
 ## [[Portainer]]
-## [[Certbot]]
 
 # [[Sources]]
