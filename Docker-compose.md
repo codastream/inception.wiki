@@ -1,27 +1,13 @@
-# Intro
+# Brief
 
-## Benefits
-- one file to define
-- configuration cache
-- portability
-- single host deployment
+## Compose file
 
-## Usage
-- development environment
-- testing enironment
-
-# Concepts
-- *service* : what is being run on a same container image
-- *network* : IP route between containers
-- *volume* : filesystem mount where services store their persistent data
-- *config* : filesystem mount to store configuration for the service
-- *secret* : specific configuration data that should not be exposed
-- *project* : individual deployment of an application specification on a platform
-
-# Compose file
+Example
 
 - `compose.yaml`
-- NB : different file formats to be specified in CLI v1
+
+> [!WARNING]
+> different file formats to be specified in CLI v1
 
 ```yaml
 services:
@@ -68,134 +54,60 @@ networks:
 
 ```
 
-Inception:
-```yaml
-version: "3.8"
+cf
+- https://docs.docker.com/reference/compose-file/
 
-services:
-    mariadb:
-        container_name: mariadb
-        build:
-        context: requirements/mariadb
-        dockerfile: Dockerfile
-        env_file: mariadb/.env
-        volumes:
-        - mariadb:/var/lib/mysql
-        networks:
-        - inception
-        expose:
-        - "3306"
-        restart: unless-stopped
-        healthcheck:
-            test: ["CMD", "mysql", "-h", "localhost", "-u", "$$SQL_USER", "-p$$SQL_USER_PASSWORD", "-e", "SELECT 1"]
-            interval: 30s
-            timeout: 5s
-            retries: 3
-            start_period: 10s
-    wordpress:
-        container_name: wordpress
-        build:
-        context: requirements/wordpress
-        dockerfile: Dockerfile
-        env_file: requirementwordpress/.env
-        volumes:
-        - wordpress:/var/www/wordpress
-        networks:
-        - inception
-        depends_on:
-        - mariadb
-          condition: service_healthy
-        restart: unless-stopped
-        expose:
-        - "9000"
-     nginx:
-        container_name: nginx
-        build:
-        context: requirements/nginx
-        dockerfile: Dockerfile
-        env_file: nginx/.env
-        volumes:
-        - wordpress:/var/www/wordpress
-        networks:
-        - inception
-        depends_on:
-        - wordpress
-          condition: service_healthy
-        ports:
-        - "443:443"
-        expose:
-        - "443"
-        # restart after crash
-        restart: unless-stopped
-        healthcheck:
-            test: ["CMD", "curl", "-fk", "https://localhost/"]
-            interval: 30s
-            timeout: 5s
-            retries: 3
-            start_period: 10s
-volumes:
-    wordpress:
-       driver: local
-       driver_opts:
-               type: 'none'
-               o: 'bind'
-               device: '/users/fpetit/data/wordpress'
-    mariadb:
-       driver: local
-       driver_opts:
-               type: 'none'
-               o: 'bind'
-               device: '/users/fpetit/data/mariadb'
-networks:
-    inception:
-        driver: bridge
-secrets:
-    wp_admin_password:
-        file: ./secrets/wp_admin_password.txt
-    wp_user_password:
-        file: ./secrets/wp_user_password.txt
-    db_password:
-        file: ./secrets/db_password.txt
-deploy:
-    resources:
-        limits:
-            cpus: '2'
-            memory: 512M
+## Healthchecks
 
-```
+cf
+- https://medium.com/@saklani1408/configuring-healthcheck-in-docker-compose-3fa6439ee280
 
-# lifecycle hooks
-- `post_start`
-- `pre_stop`
+## Environment variables
 
-# use environment variables
 - `environment` attribute to set in container environment
 Equivalent to `docker compose run -e DEBUG=1`
-! if not set, no warning is issued if the variable is not set in shell env either
+
+> [!WARNING]
+> if not set, no warning is issued if the variable is not set in shell env either
 
 - `env_file` attribute
 
-# secrets
+## Secrets
 
-# networking
+- secrets can be provided to services with `secret` attribute
+
+cf
+- https://docs.docker.com/reference/compose-file/secrets/
+
+## lifecycle hooks
+
+- `post_start`
+- `pre_stop`
+
+## networking
 
 - a defaut container `myapp_default` is created
 - `links` defines aliases
 - `networks` defines custom networks
 
-# fragments
-# extensions
+## fragments
+## extensions
 
-# CLI
+## CLI
 
 - v2 as of 2025
 
-- `docker compose up`
-- `docker compose down`
-- `docker compose logs`
-- `docker compose ps` lists all services with their status
+Category | Command | Description
+-- | -- | --
+Compose | docker compose up | Create and start containers defined in a docker-compose.yml file.
+  | docker compose down | Stop and remove containers defined in a docker-compose.yml file.
+  | docker compose logs | Show all logs as one.
+  | docker compose stop | stop an app if stated with docker compose up -d
+  | docker compose rm | removes container that have not stopped
+  | docker compose rm -v | same as above + volumes
+  | docker compose ps | lists all services with their statuses
 
-# monitoring
+## monitoring
 
 ```yaml
 develop:
@@ -208,8 +120,6 @@ action can be:
 - `sync` : any changes to host files are matched with in service container => good for frameworks with hot reload
 - `rebuild` : builds and replaces the container => good for compiled languages
 - `sync+restart`
-
-
 
 ## multiple compose files
 
