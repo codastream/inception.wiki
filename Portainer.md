@@ -1,18 +1,19 @@
-# Presentation
+# Brief
 
 Portainer is an opensource, graphical Docker and Kubernetes management
 
-Features:
+## Features:
 - container management (launch, stop, restart, delete, ) and log visualization
 - image management
 - networks and volumes management
 - user management (RBAC), integration with LDAP and OAuth for authentication
-- monitoring (CPU, memory and disk usage) 
+- monitoring (CPU, memory and disk usage)
+- user friendly
 
-Architecture 
+## Architecture 
 - server and agent
 
-Alternatives
+## Alternatives
 - Docker Swarm
 - Rancher (integration with DevOps tools)
 - OpenShift : Kubernetes platform
@@ -22,24 +23,13 @@ Alternatives
   - terminal run
   - https://github.com/bcicen/ctop
 
-# Setup
+# Usage
 
-```bash
-docker volume create portainer_data
-docker run -d -p 8000:8000 -p 9443:9443 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:lts
-
-```
-
-# Dockerfile
-
-```Docker
-
-FROM alpine
-
-RUN
-
-CMD
-```
+- check containers : healthchecks, resource usage
+- inspect networks
+- inspect volumes
+- view logs
+- execute commands within container with "Console"
 
 # Sources
 
