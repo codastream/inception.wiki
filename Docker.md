@@ -177,40 +177,12 @@ Registry | docker login | Log in to a Docker registry.
 > [!TIP]
 > Clean cached images with `docker rmi $(docker images -q --filter "dangling=true")`
 
-# Docker compose
+# [[Docker compose]]
 
 ## Brief
 - tool to define and run multi-container Docker applications through `docker compose build`
 - definition through a `docker.compose.yml` file
 - first version in 2012, v1 in 2014
-
-## CLI
-
-Category | Command | Description
--- | -- | --
-Compose | docker compose up | Create and start containers defined in a docker-compose.yml file.
-  | docker compose down | Stop and remove containers defined in a docker-compose.yml file.
-  | docker compose logs | Show all logs as one.
-  | docker compose stop | stop an app if stated with docker compose up -d
-  | docker compose rm | removes container that have not stopped
-  | docker compose rm -v | same as above + volumes
-
-## Compose file
-
-cf
-- https://docs.docker.com/reference/compose-file/
-
-## Healthchecks
-
-cf
-- https://medium.com/@saklani1408/configuring-healthcheck-in-docker-compose-3fa6439ee280
-
-## Secrets
-
-- secrets can be provided to services with `secret` attribute
-
-cf
-- https://docs.docker.com/reference/compose-file/secrets/
 
 # Sources
 (didn't read all)
