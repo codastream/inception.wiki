@@ -1,15 +1,22 @@
 # FTP server
 
 ## protocol
+- file transfer over TCP/IP
+- created in 1971
+- RFC 3659 (1985)
+- FTPS is a secure variant
+- well known ports 21 for commands and 20 for data
+
 ## networking
 modes
 - active : client tells server which port to connect back : can cause issue with client firewalls
 - passive : server tells client which port to connect = most common for containerized FTP servers
 port
+
 - 21 for control
 - but we need to map a passive port range (ex 20000-20009:20000-20009)
 ## persistency
-- will use wordpress volume
+
 ## security
 
 > [!NOTE]
@@ -50,11 +57,22 @@ use cases
 
 ### FileZilla (UI)
 ### LFTP (CLI)
-- https://doc.ubuntu-fr.org/lftp
+
+- mirror to update from local site or make a local copy
+- put to update a file
 
 ```bash
-lftp ftp://login:password@host -e
+# -e to pass a command
+# mirror creates an exact copy
+# -e erase non existing files
+# -R from local to remote
+# -x to ignore
+lftp ftp://login:password@host -e "mirror -e -R -x <ignoredDir> /var/www/site / ; quit" 
 ```
+
+cf
+- https://doc.ubuntu-fr.org/lftp
+
 
 ## logs
 
@@ -66,5 +84,6 @@ lftp ftp://login:password@host -e
 
 # Sources
 Gemini
+https://fr.wikipedia.org/wiki/File_Transfer_Protocol
 https://doc.ubuntu-fr.org/vsftpd
 https://www.digitalocean.com/community/tutorials/how-to-set-up-vsftpd-for-a-user-s-directory-on-debian-10
