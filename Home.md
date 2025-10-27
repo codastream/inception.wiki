@@ -1,5 +1,3 @@
-Inception
-
 # Environment setup
 ## [[VM Configuration]]
 ## [[Docker]]
