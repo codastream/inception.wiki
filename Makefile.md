@@ -11,5 +11,5 @@
 - `fclean` stops, removes containers, volumes, all images
 - `secrets` updates secrets
 - `rm-secrets` removes secrets
-- `directoroes` updates directories for persistence
+- `directories` updates directories for persistence
 - `sh-<container>` to access a container
